@@ -1,0 +1,75 @@
+<div class="bg-white dark:bg-slate-850 shadow-lg px-2 py-4">
+  <form [formGroup]="productForm">
+    <div class="sm:flex  items-start sm:items-center justify-between mt-6 w-full rtl gap-4">
+      <div class="flex items-center space-x-2">
+        <p class="text-base font-semibold text-gray-800 mb-0">
+          {{ 'product.detail' | transloco }}
+        </p>
+        <app-tooltip text="{{ 'product.tooltip.info' | transloco }}">
+          <button
+            class="bg-white text-gray-800 w-6 h-6 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 transition">
+            <i class="fas fa-info"></i>
+          </button>
+        </app-tooltip>
+      </div>
+      <div class="flex items-center space-x-2 mt-2 sm:ml-auto sm:mt-0">
+        <div class="w-40 mt-3">
+          <app-input-select [items]="colors" bindLabel="label" bindValue="value" [(ngModel)]="selectedColor"
+            (change)="onColorChange(selectedColor)" [clearable]="true" [virtualScroll]="false" placeholder="Select Color"
+            [ngModelOptions]="{standalone: true}" />
+        </div>
+        <button (click)="onSubmit()"
+          class="inline-flex items-center px-2 py-1 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-medium leading-normal text-blue-600 bg-blue-50 border border-blue-300 transition-all ease-in hover:bg-blue-100 hover:-translate-y-px active:opacity-85">
+          <i class="fa fa-save mr-1"></i> {{ 'product.save' | transloco }} ( CTRL + S )
+        </button>
+        <button (click)="resetForm()"
+          class="inline-flex items-center px-2 py-1 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-medium leading-normal text-yellow-600 bg-yellow-50 border border-yellow-300 transition-all ease-in hover:bg-yellow-100 hover:-translate-y-px active:opacity-85">
+          <i class="fa fa-plus mr-1"></i> {{ 'product.new' | transloco }} ( CTRL + I )
+        </button>
+        <button (click)="resetForm()"
+          class="inline-flex items-center px-2 py-1 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-medium leading-normal text-red-600 bg-red-50 border border-red-300 transition-all ease-in hover:bg-red-100 hover:-translate-y-px active:opacity-85">
+          <i class="fa fa-times mr-1"></i> {{ 'product.clear' | transloco }} ( CTRL + X )
+        </button>
+      </div>
+    </div>
+    <div class="px-2">
+      <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 mt-4">
+        <div>
+          <app-input label="product.name" type="text" formControlName="productName" [required]="true" class="h-9"
+            [formSubmitted]="formSubmitted" />
+        </div>
+        <div>
+          <app-input-select label="Category" [items]="categories" formControlName="categoryId" bindLabel="label" bindValue="value"
+            class="h-9" [formSubmitted]="formSubmitted" />
+        </div>
+        <div>
+          <app-input label="Price" type="number" formControlName="price" [required]="true" class="h-9"
+            [formSubmitted]="formSubmitted" />
+        </div>
+        <div>
+          <app-input label="Created Date" type="date" formControlName="createdDate" class="h-9"
+            [formSubmitted]="formSubmitted" />
+        </div>
+        <div>
+          <app-input label="Stock" type="number" formControlName="stock" [required]="true" class="h-9"
+            [formSubmitted]="formSubmitted" />
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="flex flex-wrap mt-6">
+    <div class="col-lg-12 col-md-12 col-sm-12" style="width: 100%;">
+      <div class="ag-theme-alpine" style="height: 600px; width: 100%; overflow-x: auto;">
+        <ag-grid-angular style="min-width: 1000px; height: 100%" [paginationPageSizeSelector]="[10, 20, 30, 50]"
+          [columnDefs]="columnDefs" [pagination]="true" [paginationPageSize]="10" [headerHeight]="35" [rowHeight]="45"
+          theme="legacy" [rowModelType]="'infinite'" [cacheBlockSize]="10" [maxBlocksInCache]="10"
+          [gridOptions]="gridOptions" (cellClicked)="onCellClicked($event)">
+        </ag-grid-angular>
+      </div>
+    </div>
+  </div>
+  <app-delete-confirm-modal [isOpen]="isDeleteModalOpen" title="Delete Product"
+    [message]="'Are you sure you want to delete ' + (productToDelete?.productName || '') + '?'"
+    confirmButtonText="Delete" cancelButtonText="Cancel" (confirm)="confirmDelete()" (cancel)="closeDeleteModal()">
+  </app-delete-confirm-modal>
+</div>

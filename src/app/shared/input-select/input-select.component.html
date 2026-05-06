@@ -1,0 +1,66 @@
+<div class="w-full">
+  @if (label) {
+  <label [class]="'text-xs font-bold text-slate-700 mt-1 block ' + labelClasses">
+    {{ label | transloco }}@if (required) { <span class="text-red-600"> *</span> }
+  </label>
+  }
+  <ng-select [items]="items" [bindLabel]="bindLabel" [bindValue]="bindValue" [(ngModel)]="value"
+    (ngModelChange)="onChange($event)" (blur)="onBlur()" [virtualScroll]="virtualScroll" [clearable]="clearable"
+    [searchable]="searchable" [multiple]="multiple" [loading]="loading" [typeahead]="typeahead"
+    [placeholder]="placeholder | transloco" [disabled]="readonly"
+    [class]="'ng-select-custom py-2 mt-1 text-sm block w-full ' + class + (isInvalid ? ' ng-invalid' : '')"
+    (scroll)="scroll.emit($event)" (search)="search.emit($event)" (change)="change.emit($event)">
+
+    <!-- Custom option template if provided -->
+    @if (optionTemplate) {
+    <ng-template ng-option-tmp let-item="item" let-index="index" let-searchTerm="searchTerm">
+      <ng-container
+        *ngTemplateOutlet="optionTemplate; context: { $implicit: item, item: item, index: index, searchTerm: searchTerm }"></ng-container>
+    </ng-template>
+    }
+
+    <!-- Custom label template if provided -->
+    @if (labelTemplate) {
+    <ng-template ng-label-tmp let-item="item">
+      <ng-container *ngTemplateOutlet="labelTemplate; context: { $implicit: item, item: item }"></ng-container>
+    </ng-template>
+    }
+
+    <!-- Default label template using displayKeys -->
+    @if (!labelTemplate && displayKeys.length > 0) {
+    <ng-template ng-label-tmp let-item="item">
+      @if(translate){
+      {{ getDisplayText(item) | transloco }}
+      } @else {
+      {{ getDisplayText(item) }}
+      }
+    </ng-template>
+    }
+
+    <!-- Default label template using bindLabel with translation -->
+    @if (!labelTemplate && displayKeys.length === 0 && translate) {
+    <ng-template ng-label-tmp let-item="item">
+      {{ item[bindLabel] | transloco }}
+    </ng-template>
+    }
+
+    <!-- Default option template using displayKeys -->
+    @if (!optionTemplate && displayKeys.length > 0) {
+    <ng-template ng-option-tmp let-item="item">
+      @if(translate){
+      {{ getDisplayText(item) | transloco }}
+      } @else {
+      {{ getDisplayText(item) }}
+      }
+    </ng-template>
+    }
+
+    <!-- Default option template using bindLabel with translation -->
+    @if (!optionTemplate && displayKeys.length === 0 && translate) {
+    <ng-template ng-option-tmp let-item="item">
+      {{ item[bindLabel] | transloco }}
+    </ng-template>
+    }
+
+  </ng-select>
+</div>

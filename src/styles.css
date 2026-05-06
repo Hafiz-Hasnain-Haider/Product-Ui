@@ -1,0 +1,226 @@
+@import 'ngx-toastr/toastr';
+@import '@ng-select/ng-select/themes/default.theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  label {
+    @apply block font-semibold text-xs text-gray-700;
+  }
+}
+
+@layer components {
+  .form-input {
+    @apply rounded-md block w-full text-sm border border-gray-300 px-2 py-1.5;
+  }
+
+  .form-input:focus {
+    @apply border-blue-500 outline-none;
+  }
+}
+
+/* 👇 Add toastr styles */
+
+
+.ag-btn-link {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  color: #1976d2;
+}
+
+.ag-btn-link:hover {
+  color: #0d47a1;
+}
+
+
+.ag-theme-alpine .urdu-font {
+  font-family: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif;
+  font-size: 18px;
+}
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: url('assets/fonts/JameelNooriNastaleeq.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.ag-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+  background-color: #097e8d;
+  color: white;
+  font-weight: bold;
+}
+
+.defaultLoader {
+  position: fixed;
+  opacity: 0.7;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  background: url('./assets/img/defaultPageLoader.gif') 50% 50% no-repeat rgb(249, 249, 249);
+}
+
+/* html[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+} */
+
+.urdu-text {
+  font-family: 'Jameel Noori Nastaleeq', serif;
+  font-size: 18px !important;
+}
+
+/* Common tooltip safety area fix */
+.product-tooltip-wrapper app-tooltip .absolute {
+  max-width: 260px;
+  /* prevent very long tooltips */
+  white-space: normal !important;
+  /* allow wrapping */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  z-index: 9999;
+}
+
+/* Make sure tooltip stays visible and text fully shows */
+
+.bg-torquoise {
+  background-color: #2ab1b6;
+}
+
+html[dir='rtl'] #sidenav-main {
+  left: auto !important;
+  right: 0 !important;
+  direction: ltr;
+  text-align: left;
+}
+
+html[dir='rtl'] #sidenav-main a,
+html[dir='rtl'] #sidenav-main span,
+html[dir='rtl'] #sidenav-main li,
+html[dir='rtl'] #sidenav-main ul {
+  text-align: left !important;
+}
+
+html[dir='rtl'] #sidenav-main .justify-between {
+  justify-content: flex-start !important;
+}
+
+html[dir='rtl'] #sidenav-main a {
+  flex-direction: row-reverse;
+}
+
+html[dir='rtl'] #sidenav-main a::after {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+html[dir='rtl'] #sidenav-main .ml-1 {
+  margin-left: 0 !important;
+  margin-right: 0.25rem !important;
+}
+
+/* Apply Urdu font to all text when language is Urdu */
+html[dir='rtl'] body,
+html[dir='rtl'] p,
+html[dir='rtl'] span,
+html[dir='rtl'] label,
+html[dir='rtl'] button,
+html[dir='rtl'] a,
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] h4,
+html[dir='rtl'] h5,
+html[dir='rtl'] h6,
+html[dir='rtl'] div,
+html[dir='rtl'] input,
+html[dir='rtl'] select,
+html[dir='rtl'] textarea {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif !important;
+}
+
+html[dir='rtl'] main.xl\:ml-68 {
+  margin-left: 0 !important;
+  margin-right: 17rem !important;
+}
+
+html[dir='rtl'] main.xl\:ml-30 {
+  margin-left: 0 !important;
+  margin-right: 7.5rem !important;
+}
+
+/* Mobile RTL fixes for sidebar */
+@media (max-width: 1279px) {
+
+  /* Ensure sidebar maintains max-width in RTL mode on mobile */
+  html[dir='rtl'] #sidenav-main {
+    max-width: 16rem !important;
+    width: auto !important;
+  }
+
+  /* RTL fixes for navbar on mobile */
+  html[dir='rtl'] nav[navbar-main] {
+    direction: rtl;
+  }
+
+  html[dir='rtl'] nav[navbar-main] ol {
+    flex-direction: row-reverse;
+  }
+
+  html[dir='rtl'] nav[navbar-main] .breadcrumb-item:before {
+    float: right;
+    margin-left: 0.5rem;
+    margin-right: 0;
+  }
+
+  html[dir='rtl'] nav[navbar-main] ul.flex-row {
+    flex-direction: row-reverse;
+  }
+
+  /* RTL fixes for main content on mobile - remove margins and prevent overflow */
+  html[dir='rtl'] main {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  html[dir='rtl'] main.xl\:ml-68 {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  html[dir='rtl'] main.xl\:ml-30 {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Ensure container doesn't overflow on mobile RTL */
+  html[dir='rtl'] .container,
+  html[dir='rtl'] .w-full {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+}

@@ -1,0 +1,17 @@
+.edit-btn-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.ag-theme-alpine .ag-header-cell {
+  display: flex !important;
+  align-items: center;
+}
+
+.ag-theme-alpine .ag-header-cell-label {
+  display: flex !important;
+  align-items: center;
+  gap: 5px;
+  white-space: normal !important;
+}

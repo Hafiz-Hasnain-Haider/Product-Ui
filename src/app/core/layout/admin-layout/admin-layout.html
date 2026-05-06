@@ -1,0 +1,25 @@
+<div
+  class="m-0 font-sans text-base antialiased font-normal text-left leading-default dark:bg-slate-950 bg-gray-50 text-slate-500 dark:bg-slate-900 dark:text-white">
+
+  <!-- Background -->
+  <div class="absolute w-full bg-torquoise dark:hidden min-h-[18.75rem]"></div>
+
+  <!-- Sidebar -->
+  <app-sidebar theme="default" *ngIf="sidebarData$ | async as sidebarData" [data]="sidebarData"></app-sidebar>
+
+  <!-- Main Content Area -->
+  <main class="relative min-h-screen transition-all duration-200 ease-in-out rounded-xl flex flex-col ps xl:ml-72"
+    appPerfectScrollbar>
+
+
+    <!-- <app-navbar *ngIf="breadcrumbData$ | async as navbarData" [data]="navbarData"></app-navbar> -->
+    <div class="w-full px-2 mx-auto flex-1">
+      <router-outlet></router-outlet>
+    </div>
+
+
+  </main>
+
+  <!-- EST UI -->
+  <!-- <app-argon-configurator></app-argon-configurator> -->
+</div>

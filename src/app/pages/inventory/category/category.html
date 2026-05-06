@@ -1,0 +1,75 @@
+<div class="bg-white dark:bg-slate-850 shadow-lg px-2 py-4">
+  <div class="flex items-center justify-between mb-2 w-full">
+    <div class="flex items-center">
+      <p class="text-base font-semibold text-gray-800 mb-0">
+        {{ 'category.cat' | transloco }}
+      </p>
+      <app-tooltip [text]="'category.tool.inform' | transloco">
+        <button
+          class="bg-white text-gray-800 w-6 h-6 ml-2 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100">
+          <i class="fas fa-info"></i>
+        </button>
+      </app-tooltip>
+    </div>
+    <button (click)="openModal(null)"
+      class="inline-flex items-center px-4 py-2 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-300">
+      {{ 'category.new' | transloco }}
+    </button>
+  </div>
+  <div class="col-lg-12 col-md-12 col-sm-12">
+    <div class="ag-theme-alpine" style="height: 600px; width: 100%; overflow-x: auto;">
+      <ag-grid-angular style="width: 100%; height: 100%" [columnDefs]="colDefs" [pagination]="true"
+        [paginationPageSize]="10" [paginationPageSizeSelector]="[10, 20, 30, 50]" [headerHeight]="35" [rowHeight]="45"
+        theme="legacy" [rowModelType]="'infinite'" [cacheBlockSize]="10" [maxBlocksInCache]="10"
+        [gridOptions]="gridOptions" (cellClicked)="onCellClicked($event)"
+        [defaultColDef]="{ filter: true, sortable: true, resizable: true, wrapText: true, autoHeight: true }">
+      </ag-grid-angular>
+    </div>
+  </div>
+  <div class="fixed inset-0 z-50 flex items-center justify-center" [class.hidden]="!isOpen" (click)="closeModal()">
+    <div class="w-full max-w-2xl bg-white" (click)="$event.stopPropagation()">
+      <div class="flex justify-between p-4 border-b">
+        <h3 class="text-lg font-semibold">
+          {{ (titleCheck ? 'category.update' : 'category.add') | transloco }}
+        </h3>
+        <div class="flex gap-2">
+          <button (click)="saveData()" class="px-3 py-1 text-xs text-blue-600 bg-blue-50 border">
+            {{ 'category.save' | transloco }}
+          </button>
+          <button (click)="resetForm()" class="px-3 py-1 text-xs text-yellow-600 bg-yellow-50 border">
+            {{ 'category.reset' | transloco }}
+          </button>
+          <button (click)="closeModal()" class="px-3 py-1 text-xs text-red-600 bg-red-50 border">
+            {{ 'category.close' | transloco }}
+          </button>
+        </div>
+      </div>
+      <div class="p-6">
+        <form [formGroup]="mdForm" class="grid grid-cols-12 gap-4">
+          <div class="col-span-12">
+            <app-input label="category.categoryName" type="text" formControlName="categoryName" [required]="true"
+              class="h-9" [formSubmitted]="formSubmitted"></app-input>
+          </div>
+          <div class="col-span-12">
+            <app-input label="Color" type="text" formControlName="color" [required]="true" class="h-9"
+              [formSubmitted]="formSubmitted"></app-input>
+            </div>
+            <div class="col-span-12">
+            <app-input label="category.description" type="text" formControlName="description" [isTextarea]="true"
+              class="h-9" [formSubmitted]="formSubmitted" />
+          </div>
+          <div class="col-span-12 md:col-span-3">
+            <app-input-select [translate]="true" label="category.status" formControlName="isActive"
+              [items]="statusOptions" bindLabel="label" bindValue="value" [required]="true" [virtualScroll]="false"
+              class="h-9" [formSubmitted]="formSubmitted" />
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="fixed inset-0 z-40 bg-black opacity-50" [class.hidden]="!isOpen"></div>
+  <app-delete-confirm-modal [isOpen]="isDeleteModalOpen" title="Delete Category"
+    [message]="'Are you sure you want to delete ' + (categoryToDelete?.categoryName || '') + '?'"
+    confirmButtonText="Delete" cancelButtonText="Cancel" (confirm)="confirmDelete()" (cancel)="closeDeleteModal()">
+  </app-delete-confirm-modal>
+</div>

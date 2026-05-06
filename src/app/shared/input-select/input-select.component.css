@@ -1,0 +1,14 @@
+::ng-deep .ng-select-custom .ng-select-container {
+    height: 39px;
+    min-height: 39px;
+    border-radius: 0;
+    margin-top: -10px;
+}
+
+::ng-deep .ng-select-custom.ng-invalid .ng-select-container {
+    border-color: #ef4444 !important;
+}
+
+::ng-deep .ng-select-custom.ng-invalid .ng-select-container:focus {
+    border-color: #ef4444 !important;
+}

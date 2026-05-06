@@ -1,0 +1,13 @@
+{
+  "category": "Category",
+  "product": "Product",
+  "unit": "Unit",
+  "barcode": "Barcode",
+  "add_barcode": "Add Barcode",
+  "update_barcode": "Update Barcode",
+  "stock": "Stock",
+  "add_category": "Add Category",
+  "add_product": "Add Product",
+  "edit_product": "Edit Product",
+  "delete_product": "Delete Product"
+}

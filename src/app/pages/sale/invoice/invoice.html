@@ -1,0 +1,126 @@
+<div class="bg-white dark:bg-slate-850  shadow-lg px-2 py-4">
+  <div class="flex items-center justify-between mb-2 w-full">
+    <div class="flex items-center space-x-2">
+      <p class="text-base font-semibold text-gray-800 mb-0">
+        {{ 'sale.newsale' | transloco }}
+      </p>
+      <app-tooltip text="{{ 'sale.tools.info' | transloco }}">
+        <button
+          class="bg-white text-gray-800 w-6 h-6 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 transition">
+          <i class="fas fa-info"></i>
+        </button>
+      </app-tooltip>
+    </div>
+    <div class="flex space-x-2">
+      <button (click)="showAddSaleTab()"
+        [class]="activeTab === 'add' ? 'bg-blue-100 text-blue-600 border-blue-300' : 'bg-white text-gray-600 border-gray-300'"
+        class="inline-flex items-center px-4 py-2 mb-0 text-xs font-medium leading-normal border transition-all ease-in hover:bg-gray-100">
+        <i class="fa fa-plus mr-1"></i> Add Sale
+      </button>
+      <button (click)="showAllSalesTab()"
+        [class]="activeTab === 'all' ? 'bg-blue-100 text-blue-600 border-blue-300' : 'bg-white text-gray-600 border-gray-300'"
+        class="inline-flex items-center px-4 py-2 mb-0 text-xs font-medium leading-normal border transition-all ease-in hover:bg-gray-100">
+        <i class="fa fa-list mr-1"></i> All Sales
+      </button>
+      <button (click)="saveSale($event)" *ngIf="activeTab === 'add'" (document:keydown.control.s)="saveSale($event)"
+        class="inline-flex items-center px-4 py-2 mb-0 text-xs font-medium leading-normal text-blue-600 bg-blue-50 border border-blue-300 transition-all ease-in hover:bg-blue-100 hover:-translate-y-px active:opacity-85">
+        <i class="fa fa-save mr-1"></i> {{ 'sale.save' | transloco }} ( CTRL + S )
+      </button>
+      <button (click)="printInvoice()" *ngIf="activeTab === 'add'"
+        class="inline-flex items-center px-4 py-2 mb-0 text-xs font-medium leading-normal text-red-600 bg-red-50 border border-red-300 transition-all ease-in hover:bg-red-100 hover:-translate-y-px active:opacity-85">
+        <i class="fa fa-print mr-1"></i> {{ 'sale.print' | transloco }} ( CTRL + P )
+      </button>
+      <button (click)="reloadForm($event)" *ngIf="activeTab === 'add'"
+        class="inline-flex items-center px-4 py-2 mb-0 text-xs font-medium leading-normal text-yellow-600 bg-yellow-50 border border-yellow-300 transition-all ease-in hover:bg-yellow-100 hover:-translate-y-px active:opacity-85">
+        <i class="fa fa-plus mr-1"></i> {{ 'sale.new' | transloco }} ( CTRL + I )
+      </button>
+      <button (click)="renderToproduct()"
+        class="inline-flex items-center px-4 py-2 mb-0 text-xs font-medium leading-normal text-purple-600 bg-purple-50 border border-purple-300 transition-all ease-in hover:bg-purple-100 hover:-translate-y-px active:opacity-85">
+        <i class="fa fa-box mr-1"></i> {{ 'sale.product' | transloco }}
+      </button>
+     
+    </div>
+  </div>
+
+  <!-- Add Sale Tab -->
+  <div *ngIf="activeTab === 'add'">
+    <form [formGroup]="mdForm">
+      <div class="flex flex-col lg:flex-row gap-4 p-2 bg-gray-50">
+        <div class="flex-1">
+          <div class="flex flex-wrap mb-3">
+            <div class="w-full max-w-full px-1 flex-0 sm:w-3/12">
+              <app-input label="Sale Date" type="date" formControlName="saleDate" class="h-9"></app-input>
+            </div>
+
+            <div class="w-full max-w-full px-1 flex-0 sm:w-3/12">
+              <app-input label="Customer Name" formControlName="customer" placeholder="Customer Name"
+                class="h-9"></app-input>
+            </div>
+
+            <div class="w-full max-w-full px-1 flex-0 sm:w-3/12">
+              <app-input label="Note" formControlName="remarks" placeholder="Note" class="h-9"></app-input>
+            </div>
+
+            <div class="w-full max-w-full px-1 flex-0 sm:w-3/12">
+              <app-input label="Quantity" type="number" [(ngModel)]="selectedQty" [ngModelOptions]="{standalone: true}"
+                class="h-9" [min]="1"></app-input>
+            </div>
+
+            <div class="w-full max-w-full px-1 flex-0 sm:w-3/12">
+              <app-input-select [items]="productsData" bindLabel="productDisplayName" bindValue="id"
+                [(ngModel)]="selectedProductId" [ngModelOptions]="{standalone: true}" (change)="onProductSelect($event)"
+                class="h-9 text-xs" placeholder="Select product" label="Product"></app-input-select>
+            </div>
+
+            <div class="w-full max-w-full px-1 flex-0 sm:w-3/12 flex items-end">
+              <button (click)="enterFromQty(this.selectedProductId)"
+                class="inline-flex items-center px-4 py-2 mb-0 text-xs font-medium leading-normal text-green-600 bg-green-50 border border-green-300 transition-all ease-in hover:bg-green-100 hover:-translate-y-px active:opacity-85 w-full">
+                <i class="fa fa-plus mr-1 text-xs"></i> Add Product
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-12 col-md-12 col-sm-12" style="width: 100%;">
+            <div class="ag-theme-alpine" style="height: 400px; width: 100%; overflow-x: auto;">
+              <ag-grid-angular style="min-width: 1000px; height: 100%" [rowData]="saledItemDetails"
+                [columnDefs]="colDefs" [pagination]="false" [paginationPageSize]="10" [headerHeight]="35"
+                [rowHeight]="45" [domLayout]="'autoHeight'" theme="legacy">
+              </ag-grid-angular>
+            </div>
+          </div>
+        </div>
+        <div class="w-full lg:w-3/12 xl:w-2/12 bg-orange-50 border border-orange-200 p-3">
+          <h3 class="text-sm font-semibold text-orange-800 mb-2 border-b border-orange-200 pb-1">
+            Summary
+          </h3>
+          <div class="flex flex-wrap justify-between mt-4 space-y-2">
+            <div class="flex items-center w-full sm:w-2/2">
+              <app-input label="Total" type="number" formControlName="subTotal" class="text-right"
+                [readonly]="true"></app-input>
+            </div>
+            <div class="flex items-center w-full sm:w-2/2">
+              <app-input label="Discount" type="number" formControlName="totalDiscountAmount"
+                [max]="fc['subTotal'].value" (input)="calculatePercent()" class="text-right"
+                placeholder="0"></app-input>
+            </div>
+            <div class="flex items-center w-full sm:w-2/2">
+              <app-input label="Tax" type="number" formControlName="salesTax" class="text-right"></app-input>
+            </div>
+            <div class="flex items-center w-full sm:w-2/2">
+              <app-input label="Grand Total" type="number" formControlName="netTotal" [readonly]="true"
+                class="text-right font-semibold text-green-700"></app-input>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- All Sales Tab -->
+  <div *ngIf="activeTab === 'all'">
+    <div class="ag-theme-alpine" style="height: 500px; width: 100%; overflow-x: auto;">
+      <ag-grid-angular style="min-width: 1200px; height: 100%" [rowData]="allSalesData" [columnDefs]="allSalesColDefs"
+        [pagination]="true" [paginationPageSize]="10" [headerHeight]="35" [rowHeight]="45" theme="legacy">
+      </ag-grid-angular>
+    </div>
+  </div>
+</div>
